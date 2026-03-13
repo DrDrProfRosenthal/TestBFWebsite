@@ -9,96 +9,10 @@ body {
     transition: background 0.5s ease;
 }
 
-body.rihanna-mode {
-    background-image: url('https://www.udiscovermusic.com/wp-content/uploads/2025/09/rihanna-loud.jpg');
-    background-size: 100% auto;
-    background-attachment: fixed;
-    background-position: center;
-    background-repeat: no-repeat;
-    animation: none;
-}
-
 @keyframes gradientShift {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
-}
-
-/* Background Toggle */
-.bg-toggle-container {
-    position: fixed;
-    bottom: 20px;
-    left: 20px;
-    z-index: 10000;
-}
-
-.bg-toggle-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(245, 240, 232, 0.85);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(184, 150, 95, 0.4);
-    padding: 10px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 40, 85, 0.25);
-    transition: all 0.3s ease;
-}
-
-.bg-toggle-label:hover {
-    background: rgba(245, 240, 232, 0.45);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 40, 85, 0.35);
-}
-
-.bg-toggle-checkbox {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    padding: 0;
-    position: relative;
-    flex-shrink: 0;
-    vertical-align: middle;
-    cursor: pointer;
-    border-radius: 8px;
-    border: 1px solid rgba(184, 150, 95, 0.4);
-    background: linear-gradient(135deg, rgba(0, 40, 85, 0.85), rgba(26, 77, 122, 0.85));
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 8px rgba(0, 40, 85, 0.2);
-}
-
-.bg-toggle-checkbox::after {
-    content: '';
-    width: 8px;
-    height: 8px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    border-radius: 2px;
-    background: #f5f0e8;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.bg-toggle-checkbox:checked::after {
-    opacity: 1;
-}
-
-.bg-toggle-text {
-    color: #002855;
-    font-size: 16px;
-    font-weight: 500;
-    font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    text-shadow: 0 1px 2px rgba(245, 240, 232, 0.5);
-    user-select: none;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
 }
 
 /* Post Editor Section */
