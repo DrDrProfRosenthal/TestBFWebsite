@@ -7071,24 +7071,3 @@ const PostEditor = {
 };
 
 PostEditor.init();
-
-// ========== BACKGROUND TOGGLE ==========
-const bgToggle = document.getElementById('rihanna-mode');
-if (bgToggle) {
-    // Load saved preference
-    const savedMode = localStorage.getItem('rihannaMode');
-    if (savedMode === 'true') {
-        bgToggle.checked = true;
-        document.body.classList.add('rihanna-mode');
-    }
-
-    bgToggle.addEventListener('change', function() {
-        if (this.checked) {
-            document.body.classList.add('rihanna-mode');
-            localStorage.setItem('rihannaMode', 'true');
-        } else {
-            document.body.classList.remove('rihanna-mode');
-            localStorage.setItem('rihannaMode', 'false');
-        }
-    });
-}
