@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaker Posts Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Roboto font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Montserrat:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Antonio:wght@400;700&family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Toggle -->
+    <div class="bg-toggle-container">
+        <label class="bg-toggle-label">
+            <input type="checkbox" id="rihanna-mode" class="bg-toggle-checkbox">
+            <span class="bg-toggle-text">RIHANNA</span>
+        </label>
+    </div>
+    <!-- Post Editor Section -->
+    <div id="post-editor-section" class="post-editor-section">    <h1>Post Editor</h1>    
+        <div class="editor-container">
+      
+            <div class="editor-toolbar">
+                  
+                <!-- Canvas Controls -->
+                <div class="toolbar-group">
+                    <button class="toolbar-dropdown-btn" onclick="PostEditor.toggleDropdown('canvas-dropdown')">
+                        Canvas ▼
+                    </button>
+                    <div id="canvas-dropdown" class="toolbar-dropdown">
+                        <div class="shadow-input-group">
+                            <label class="shadow-input-label">Width</label>
+                            <div class="shadow-control">
+                                <button class="canvas-decrement" data-target="canvas-width" title="Decrease canvas width">−</button>
+                                <input id="canvas-width" type="number" value="1200" min="400" style="width: 80px;" title="Canvas width in pixels">
+                                <button class="canvas-increment" data-target="canvas-width" title="Increase canvas width">+</button>
+                            </div>
+                        </div>
+                        <div class="shadow-input-group">
+                            <label class="shadow-input-label">Height</label>
+                            <div class="shadow-control">
+                                <button class="canvas-decrement" data-target="canvas-height" title="Decrease canvas height">−</button>
+                                <input id="canvas-height" type="number" value="1200" min="400" style="width: 80px;" title="Canvas height in pixels">
+                                <button class="canvas-increment" data-target="canvas-height" title="Increase canvas height">+</button>
+                            </div>
+                        </div>
+                        <label title="Zoom level: Ctrl+Scroll to zoom at cursor position">Zoom:
+                            <input id="canvas-zoom" type="range" value="100" min="50" max="250" step="5">
+                            <span id="canvas-zoom-value">100%</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Add Element -->
+                <div class="toolbar-group">
+                    <button class="toolbar-dropdown-btn" onclick="PostEditor.toggleDropdown('element-dropdown')">
+                        Add Element ▼
+                    </button>
+                    <div id="element-dropdown" class="toolbar-dropdown">
+                        <button id="add-text-btn" title="Add a new text element to the canvas">+ Text</button>
+                        <button id="add-image-btn" title="Upload and add an image to the canvas">+ Image</button>
+                        <button id="add-variable-text-btn" title="Add placeholder text that changes for each speaker">+ Variable Text</button>
+                        <button id="add-variable-image-btn" title="Add placeholder image that changes for each speaker">+ Variable Image</button>
+                    </div>
+                </div>
+                
+                <!-- Add Shape -->
+                <div class="toolbar-group">
+                    <button class="toolbar-dropdown-btn" onclick="PostEditor.toggleDropdown('shape-dropdown')">
+                        Add Shape ▼
+                    </button>
+                    <div id="shape-dropdown" class="toolbar-dropdown">
+                        <button id="add-circle-btn" title="Add a circle shape">+ Circle</button>
+                        <button id="add-square-btn" title="Add a square shape">+ Square</button>
+                        <button id="add-triangle-btn" title="Add a triangle shape">+ Triangle</button>
+                        <button id="add-semicircle-btn" title="Add a half-circle shape">+ Half-Circle</button>
+                        <button id="add-line-btn" title="Add a line shape">+ Line</button>
+                    </div>
+                </div>
+                
+                <!-- Add Presets -->
+                <div class="toolbar-group">
+                    <button class="toolbar-dropdown-btn" onclick="PostEditor.toggleDropdown('presets-dropdown')">
+                        Add Presets ▼
+                    </button>
+                    <div id="presets-dropdown" class="toolbar-dropdown">
+                        <button id="insert-frankfurt-logo-btn" title="Insert Frankfurt School Logo">Frankfurt School Logo</button>
+                    </div>
+                </div>
+                
+                <!-- Background -->
+                <div class="toolbar-group">
+                    <button class="toolbar-dropdown-btn" onclick="PostEditor.toggleDropdown('background-dropdown')">
+                        Background ▼
+                    </button>
+                    <div id="background-dropdown" class="toolbar-dropdown">
+                        <label title="Use a solid color as background">
+                            <input type="radio" name="editor-stack-bg-mode" id="editor-stack-bg-color-radio" checked> Color
+                            <input id="editor-stack-bg-color" type="color" value="#FFFFFF" title="Choose background color">
+                        </label>
+                        <label title="Use an image as background">
+                            <input type="radio" name="editor-stack-bg-mode" id="editor-stack-bg-file-radio"> Image
+                            <input id="editor-stack-bg-upload" type="file" accept="image/*" title="Upload a background image">
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Undo/Redo Controls -->
+                <div class="history-controls">
+                    <button id="undo-btn" class="history-btn" title="Undo (Ctrl+Z)">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button id="redo-btn" class="history-btn" title="Redo (Ctrl+Y)">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button id="history-dropdown-btn" class="history-dropdown-btn" title="View history">
+                        <i class="fas fa-history"></i> ▼
+                    </button>
+                    <div id="history-dropdown" class="history-dropdown" style="display: none;">
+                        <div class="history-dropdown-header">History</div>
+                        <div id="history-list" class="history-list">
+                            <!-- History items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <label class="variable-hitbox-toggle" title="Show/hide hitboxes for variable elements">
+                    <input type="checkbox" id="variable-hitbox-toggle-checkbox" checked>
+                    <span>Variable Hitboxes</span>
+                </label>
+                
+                <button id="preview-btn" style="background: #002855; color: white;" title="Preview how the final post will look">Preview</button>
+                
+                  <!-- Text Taskbar -->
+                  <div id="text-taskbar" class="text-taskbar">
+                      <select id="taskbar-font-family" title="Change text font family">
+                          <optgroup label="Featured Fonts">
+                              <option value="General Sans">General Sans</option>
+                              <option value="Satoshi">Satoshi</option>
+                              <option value="Cabinet Grotesk">Cabinet Grotesk</option>
+                              <option value="Clash Display">Clash Display</option>
+                              <option value="Clash Grotesk">Clash Grotesk</option>
+                              <option value="Switzer">Switzer</option>
+                              <option value="Heading Now">Heading Now</option>
+                          </optgroup>
+                          <optgroup label="Document Fonts">
+                              <option value="DM Sans">DM Sans</option>
+                              <option value="Montserrat">Montserrat</option>
+                          </optgroup>
+                          <optgroup label="Custom Fonts (Sans)">
+                              <option value="Alpino">Alpino</option>
+                              <option value="Chillax">Chillax</option>
+                              <option value="Excon">Excon</option>
+                              <option value="Panchang">Panchang</option>
+                              <option value="Ranade">Ranade</option>
+                              <option value="Supreme">Supreme</option>
+                              <option value="Tanker">Tanker</option>
+                          </optgroup>
+                          <optgroup label="Custom Fonts (Serif)">
+                              <option value="Author">Author</option>
+                              <option value="Bespoke Serif">Bespoke Serif</option>
+                              <option value="Boska">Boska</option>
+                              <option value="Gambarino">Gambarino</option>
+                              <option value="Gambetta">Gambetta</option>
+                              <option value="Neco">Neco</option>
+                              <option value="Pencerio">Pencerio</option>
+                              <option value="Quilon">Quilon</option>
+                              <option value="Sentient">Sentient</option>
+                              <option value="Stardom">Stardom</option>
+                              <option value="Telma">Telma</option>
+                              <option value="Zodiak">Zodiak</option>
+                          </optgroup>
+                          <optgroup label="Recommended">
+                              <option value="Antonio">Antonio</option>
+                              <option value="Anton">Anton</option>
+                              <option value="Playfair Display">Playfair Display</option>
+                          </optgroup>
+                          <optgroup label="System Fonts">
+                              <option value="Arial">Arial</option>
+                              <option value="Arial Black">Arial Black</option>
+                              <option value="Helvetica">Helvetica</option>
+                              <option value="Verdana">Verdana</option>
+                              <option value="Tahoma">Tahoma</option>
+                              <option value="Trebuchet MS">Trebuchet MS</option>
+                              <option value="Times New Roman">Times New Roman</option>
+                              <option value="Georgia">Georgia</option>
+                              <option value="Garamond">Garamond</option>
+                              <option value="Courier New">Courier New</option>
+                              <option value="Brush Script MT">Brush Script MT</option>
+                              <option value="Impact">Impact</option>
+                              <option value="Comic Sans MS">Comic Sans MS</option>
+                              <option value="Palatino">Palatino</option>
+                              <option value="Lucida Console">Lucida Console</option>
+                              <option value="Roboto">Roboto</option>
+                              <option value="Segoe UI">Segoe UI</option>
+                              <option value="Calibri">Calibri</option>
+                              <option value="Cambria">Cambria</option>
+                              <option value="Consolas">Consolas</option>
+                          </optgroup>
+                      </select>
+                      <div class="font-size-control">
+                          <button class="font-size-decrement" title="Decrease font size">−</button>
+                          <input id="taskbar-font-size" type="number" value="24" min="8" max="200" title="Font size in pixels (8-200)">
+                          <button class="font-size-increment" title="Increase font size">+</button>
+                      </div>
+                      <button id="taskbar-text-color-btn" class="taskbar-btn text-color-btn" title="Text color" aria-label="Text color">
+                          <span class="text-color-btn-letter">A</span>
+                          <span id="taskbar-text-color-indicator" class="text-color-btn-indicator" style="background:#000000;"></span>
+                      </button>
+                      <input id="taskbar-text-color" type="color" value="#000000" title="Change text color" style="display:none;">
+                      <div class="opacity-control">
+                          <span class="opacity-icon" title="Text opacity">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                                  <rect x="0.5" y="0.5" width="23" height="23" rx="3" ry="3" fill="#f1f1f1" stroke="#7a7a7a" stroke-width="1"/>
+                                  <g transform="translate(4,4)">
+                                      <rect width="16" height="16" fill="#ffffff" />
+                                      <g fill="#111111">
+                                          <rect x="0"  y="0"  width="4" height="4"/>
+                                          <rect x="8"  y="0"  width="4" height="4"/>
+                                          <rect x="4"  y="4"  width="4" height="4"/>
+                                          <rect x="12" y="4"  width="4" height="4"/>
+                                          <rect x="0"  y="8"  width="4" height="4"/>
+                                          <rect x="8"  y="8"  width="4" height="4"/>
+                                          <rect x="4"  y="12" width="4" height="4"/>
+                                          <rect x="12" y="12" width="4" height="4"/>
+                                      </g>
+                                      <rect x="0" y="0" width="16" height="16" fill="none" stroke="#d0d0d0" stroke-width="0.5"/>
+                                  </g>
+                              </svg>
+                          </span>
+                          <input id="taskbar-opacity" type="range" value="100" min="0" max="100" step="1" title="Text transparency: 0% (invisible) to 100% (fully visible)" style="width: 60px;">
+                      </div>
+                      <span style="margin-left: 12px; margin-right: 4px;">Letter Spacing</span>
+                      <input id="taskbar-letter-spacing" type="number" value="0" min="-10" max="50" step="0.5" title="Adjust spacing between letters (in pixels)" style="width: 70px;">
+                      <span style="margin-left: 12px; margin-right: 4px;">Line Height</span>
+                      <input id="taskbar-line-height" type="number" value="1.2" min="0.1" max="3" step="0.1" title="Adjust line height (relative to font size)" style="width: 80px;">
+                      <select id="taskbar-font-weight" title="Adjust font weight" style="width: 72px;">
+                          <option value="100">100</option>
+                          <option value="200">200</option>
+                          <option value="300">300</option>
+                          <option value="400" selected>400</option>
+                          <option value="500">500</option>
+                          <option value="600">600</option>
+                          <option value="700">700</option>
+                          <option value="800">800</option>
+                          <option value="900">900</option>
+                      </select>
+                      <div class="taskbar-divider"></div>
+                      <button id="taskbar-shadow-toggle" class="taskbar-btn" title="Toggle text shadow on/off"><strong>S</strong></button>
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Angle</label>
+                          <div class="shadow-control">
+                              <button class="shadow-decrement" data-target="taskbar-shadow-angle" title="Decrease shadow angle" disabled>−</button>
+                              <input id="taskbar-shadow-angle" type="number" value="90" min="0" max="360" step="1" title="Shadow direction in degrees (0° = right, 90° = down, 180° = left, 270° = up)" disabled>
+                              <button class="shadow-increment" data-target="taskbar-shadow-angle" title="Increase shadow angle" disabled>+</button>
+                          </div>
+                      </div>
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Distance</label>
+                          <div class="shadow-control">
+                              <button class="shadow-decrement" data-target="taskbar-shadow-distance" title="Decrease shadow distance" disabled>−</button>
+                              <input id="taskbar-shadow-distance" type="number" value="19" min="0" max="50" step="1" title="How far the shadow extends from the text (in pixels)" disabled>
+                              <button class="shadow-increment" data-target="taskbar-shadow-distance" title="Increase shadow distance" disabled>+</button>
+                          </div>
+                      </div>
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Blur</label>
+                          <div class="shadow-control">
+                              <button class="shadow-decrement" data-target="taskbar-shadow-blur" title="Decrease shadow blur" disabled>−</button>
+                              <input id="taskbar-shadow-blur" type="number" value="32" min="0" max="50" step="1" title="Shadow softness: 0 (sharp) to 50 (very blurry)" disabled>
+                              <button class="shadow-increment" data-target="taskbar-shadow-blur" title="Increase shadow blur" disabled>+</button>
+                          </div>
+                      </div>
+                      <input id="taskbar-shadow-color" type="color" value="#000000" title="Change shadow color" disabled>
+                      <div class="opacity-control">
+                          <span class="opacity-icon" title="Shadow opacity">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false">
+                                  <rect x="0.5" y="0.5" width="23" height="23" rx="3" ry="3" fill="#f1f1f1" stroke="#7a7a7a" stroke-width="1"/>
+                                  <g transform="translate(4,4)">
+                                      <rect width="16" height="16" fill="#ffffff" />
+                                      <g fill="#111111">
+                                          <rect x="0"  y="0"  width="4" height="4"/>
+                                          <rect x="8"  y="0"  width="4" height="4"/>
+                                          <rect x="4"  y="4"  width="4" height="4"/>
+                                          <rect x="12" y="4"  width="4" height="4"/>
+                                          <rect x="0"  y="8"  width="4" height="4"/>
+                                          <rect x="8"  y="8"  width="4" height="4"/>
+                                          <rect x="4"  y="12" width="4" height="4"/>
+                                          <rect x="12" y="12" width="4" height="4"/>
+                                      </g>
+                                      <rect x="0" y="0" width="16" height="16" fill="none" stroke="#d0d0d0" stroke-width="0.5"/>
+                                  </g>
+                              </svg>
+                          </span>
+                          <input id="taskbar-shadow-opacity" type="range" value="50" min="0" max="100" step="1" title="Shadow transparency: 0% (invisible) to 100% (fully visible)" style="width: 60px;" disabled>
+                      </div>
+                      <div class="taskbar-divider"></div>
+                      <button id="taskbar-bold" class="taskbar-btn" title="Make text bold (toggle)"><strong>B</strong></button>
+                      <button id="taskbar-italic" class="taskbar-btn" title="Make text italic (toggle)"><em>I</em></button>
+                      <button id="taskbar-underline" class="taskbar-btn" title="Underline text (toggle)"><u>U</u></button>
+                      <div class="taskbar-divider"></div>
+                      <button id="taskbar-align-left" class="taskbar-btn" title="Align text to the left"><i class="fas fa-align-left"></i></button>
+                      <button id="taskbar-align-center" class="taskbar-btn" title="Center text horizontally"><i class="fas fa-align-center"></i></button>
+                      <button id="taskbar-align-right" class="taskbar-btn" title="Align text to the right"><i class="fas fa-align-right"></i></button>
+                  </div>
+                  <!-- Shape Taskbar -->
+                  <div id="shape-taskbar" class="shape-taskbar" style="display:none;">
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Border</label>
+                          <div class="shadow-control">
+                              <button class="shape-decrement" data-target="taskbar-shape-border-size" title="Decrease border size">−</button>
+                              <input id="taskbar-shape-border-size" type="number" value="2" min="0" max="20" step="0.5" style="width: 50px;" title="Border size in pixels">
+                              <button class="shape-increment" data-target="taskbar-shape-border-size" title="Increase border size">+</button>
+                          </div>
+                      </div>
+                      <input id="taskbar-shape-border-color" type="color" value="#000000" title="Border color">
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Border Op.</label>
+                          <div class="shadow-control">
+                              <button class="shape-decrement" data-target="taskbar-shape-border-opacity" title="Decrease border opacity">−</button>
+                              <input id="taskbar-shape-border-opacity" type="range" value="100" min="0" max="100" step="1" style="width: 60px;" title="Border transparency: 0% to 100%">
+                              <button class="shape-increment" data-target="taskbar-shape-border-opacity" title="Increase border opacity">+</button>
+                          </div>
+                      </div>
+                      <div class="taskbar-divider"></div>
+                      <input id="taskbar-shape-fill-color" type="color" value="#FFFFFF" title="Fill color">
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Fill Op.</label>
+                          <div class="shadow-control">
+                              <button class="shape-decrement" data-target="taskbar-shape-fill-opacity" title="Decrease fill opacity">−</button>
+                              <input id="taskbar-shape-fill-opacity" type="range" value="100" min="0" max="100" step="1" style="width: 60px;" title="Fill transparency: 0% to 100%">
+                              <button class="shape-increment" data-target="taskbar-shape-fill-opacity" title="Increase fill opacity">+</button>
+                          </div>
+                      </div>
+                      <div class="taskbar-divider"></div>
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Corners</label>
+                          <div class="shadow-control">
+                              <button class="shape-decrement" data-target="taskbar-shape-corner-radius" title="Decrease corner radius">−</button>
+                              <input id="taskbar-shape-corner-radius" type="number" value="0" min="0" max="100" step="1" style="width: 50px;" title="Corner radius in pixels">
+                              <button class="shape-increment" data-target="taskbar-shape-corner-radius" title="Increase corner radius">+</button>
+                          </div>
+                      </div>
+                      <button id="taskbar-shape-shadow-toggle" class="taskbar-btn" title="Toggle shape shadow on/off"><strong>S</strong></button>
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Shadow Angle</label>
+                          <div class="shadow-control">
+                              <button class="shape-decrement" data-target="taskbar-shape-shadow-angle" title="Decrease shadow angle" disabled>−</button>
+                              <input id="taskbar-shape-shadow-angle" type="number" value="90" min="0" max="360" step="1" style="width: 70px;" title="Shadow angle" disabled>
+                              <button class="shape-increment" data-target="taskbar-shape-shadow-angle" title="Increase shadow angle" disabled>+</button>
+                          </div>
+                      </div>
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Shadow Distance</label>
+                          <div class="shadow-control">
+                              <button class="shape-decrement" data-target="taskbar-shape-shadow-distance" title="Decrease shadow distance" disabled>−</button>
+                              <input id="taskbar-shape-shadow-distance" type="number" value="19" min="0" max="50" step="1" style="width: 70px;" title="Shadow distance" disabled>
+                              <button class="shape-increment" data-target="taskbar-shape-shadow-distance" title="Increase shadow distance" disabled>+</button>
+                          </div>
+                      </div>
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Shadow Blur</label>
+                          <div class="shadow-control">
+                              <button class="shape-decrement" data-target="taskbar-shape-shadow-blur" title="Decrease shadow blur" disabled>−</button>
+                              <input id="taskbar-shape-shadow-blur" type="number" value="32" min="0" max="50" step="1" style="width: 70px;" title="Shadow blur" disabled>
+                              <button class="shape-increment" data-target="taskbar-shape-shadow-blur" title="Increase shadow blur" disabled>+</button>
+                          </div>
+                      </div>
+                      <input id="taskbar-shape-shadow-color" type="color" value="#000000" title="Shadow color" disabled>
+                      <div class="shadow-input-group">
+                          <label class="shadow-input-label">Shadow Op.</label>
+                          <div class="shadow-control">
+                              <button class="shape-decrement" data-target="taskbar-shape-shadow-opacity" title="Decrease shadow opacity" disabled>−</button>
+                              <input id="taskbar-shape-shadow-opacity" type="range" value="50" min="0" max="100" step="1" title="Shadow opacity" style="width: 60px;" disabled>
+                              <button class="shape-increment" data-target="taskbar-shape-shadow-opacity" title="Increase shadow opacity" disabled>+</button>
+                          </div>
+                      </div>
+                  </div>
+                </div>
+                <input id="image-input" type="file" accept="image/*" style="display:none">
+            </div>
+            <div class="editor-area">
+                <div id="canvas-wrapper" class="canvas-wrapper">
+                    <div id="editor-canvas" class="editor-canvas"></div>
+                </div>
+                <div class="layers-panel">
+                    <h3>Layers</h3>
+                    <div id="layers-list" class="layers-list"></div>
+                </div>
+            </div>
+            <div id="text-editor-modal" class="modal" style="display:none">
+                <div class="modal-content">
+                    <h2>Edit Text</h2>
+                    <div id="text-editor-textarea" contenteditable="true" placeholder="Enter text"></div>
+                    <div class="formatting-controls">
+                        <label>Font: <select id="font-family"><option value="Arial">Arial</option><option value="Roboto">Roboto</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option></select></label>
+                        <label>Size: <input id="font-size" type="number" value="24" min="10" max="120"></label>
+                        <label>Color: <input id="text-color" type="color" value="#000000"></label>
+                        <label><input id="bold-check" type="checkbox"> Bold</label>
+                        <label><input id="italic-check" type="checkbox"> Italic</label>
+                        <label><input id="underline-check" type="checkbox"> Underline</label>
+                        <label>Align: 
+                            <select id="text-align">
+                                <option value="left">Left</option>
+                                <option value="center">Center</option>
+                                <option value="right">Right</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div style="margin-top:15px;">
+                        <button id="save-text-btn">Save</button>
+                        <button id="cancel-text-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div id="variable-selector-modal" class="modal" style="display:none">
+                <div class="modal-content">
+                    <h2>Select Variable</h2>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin: 20px 0;">
+                        <button class="variable-btn" data-variable="$name">Name</button>
+                        <button class="variable-btn" data-variable="$position">Position</button>
+                        <button class="variable-btn" data-variable="custom">Custom</button>
+                    </div>
+                    <div style="margin-top:15px;">
+                        <button id="cancel-variable-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div id="variable-custom-input-modal" class="modal" style="display:none">
+                <div class="modal-content">
+                    <h2>Enter Custom Variable</h2>
+                    <input id="custom-variable-input" type="text" placeholder="e.g., $department" style="width: 100%; padding: 10px; margin: 15px 0; box-sizing: border-box;">
+                    <div style="margin-top:15px;">
+                        <button id="confirm-custom-variable-btn">Confirm</button>
+                        <button id="cancel-custom-variable-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div id="variable-image-selector-modal" class="modal" style="display:none">
+                <div class="modal-content">
+                    <h2>Select Image Variable</h2>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin: 20px 0;">
+                        <button class="variable-image-btn" data-variable="$speakerImage">Speaker Picture</button>
+                        <button class="variable-image-btn" data-variable="$companyLogo">Company</button>
+                        <button class="variable-image-btn" data-variable="custom">Custom</button>
+                    </div>
+                    <div style="margin-top:15px;">
+                        <button id="cancel-variable-image-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div id="variable-image-custom-input-modal" class="modal" style="display:none">
+                <div class="modal-content">
+                    <h2>Enter Custom Image Variable</h2>
+                    <input id="custom-image-variable-input" type="text" placeholder="e.g., $bannerImage" style="width: 100%; padding: 10px; margin: 15px 0; box-sizing: border-box;">
+                    <div style="margin-top:15px;">
+                        <button id="confirm-custom-image-variable-btn">Confirm</button>
+                        <button id="cancel-custom-image-variable-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div id="shadow-editor-modal" class="modal" style="display:none">
+                <div class="modal-content">
+                    <h2>Edit Shadow</h2>
+                    <div class="formatting-controls">
+                        <label><input id="shadow-enable-check" type="checkbox"> Enable Shadow</label>
+                        <label>Shadow Size: <input id="shadow-size" type="number" value="10" min="0" max="100"></label>
+                        <label>Shadow Blur: <input id="shadow-blur" type="number" value="15" min="0" max="100"></label>
+                        <label>Shadow Color: <input id="shadow-color" type="color" value="#000000"></label>
+                        <label>Shadow Opacity: <input id="shadow-opacity" type="range" value="50" min="0" max="100" step="1"></label>
+                    </div>
+                    <div style="margin-top:15px;">
+                        <button id="save-shadow-btn">Save</button>
+                        <button id="cancel-shadow-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div id="preview-modal" class="modal" style="display:none;">
+                <div class="preview-modal-content">
+                    <button id="close-preview-btn" class="close-preview-btn">✕</button>
+                    <button id="preview-prev-btn" class="preview-nav-btn preview-prev" title="Previous slide">‹</button>
+                    <button id="preview-next-btn" class="preview-nav-btn preview-next" title="Next slide">›</button>
+                    <div id="preview-slide-counter" class="preview-slide-counter">1 / 1</div>
+                    <div id="preview-canvas-container" class="preview-canvas-container"></div>
+                    <div id="preview-thumbnails" class="preview-thumbnails"></div>
+                </div>
+            </div>
+            <div id="color-palette-modal" class="modal" style="display:none;">
+                <div class="modal-content" style="max-width: 500px;">
+                    <h2>Color Palettes</h2>
+                    <div id="color-palettes-grid" class="color-palettes-grid"></div>
+                    <div style="margin-top:15px;">
+                        <button id="close-palette-btn">Close</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Universal Color Picker Side Drawer -->
+            <div id="universal-color-picker-modal" class="modal" style="display:none;">
+                <div class="modal-content color-picker-content">
+                    <div class="color-picker-header">
+                        <h3>Text color</h3>
+                        <button id="close-color-picker-btn" class="color-picker-close" aria-label="Close">✕</button>
+                    </div>
+
+                    <div class="color-picker-section">
+                        <div class="color-picker-section-title">Document colors</div>
+                        <div class="color-picker-theme-colors" id="document-colors-row"></div>
+                    </div>
+
+                    <div class="color-picker-section">
+                        <div class="color-picker-section-title">Brand kit</div>
+                        <div class="color-picker-theme-colors" id="brand-colors-row"></div>
+                    </div>
+
+                    <div class="color-picker-section">
+                        <div class="color-picker-section-title">Theme colors</div>
+                        <div class="color-picker-theme-colors" id="theme-colors-row"></div>
+                    </div>
+
+                    <div class="color-picker-section">
+                        <div class="color-picker-section-title">Shades</div>
+                        <div class="color-picker-shades-grid" id="color-shades-grid"></div>
+                    </div>
+
+                    <div class="color-picker-section">
+                        <div class="color-picker-section-title">Standard colors</div>
+                        <div class="color-picker-standard-colors" id="standard-colors-row"></div>
+                    </div>
+
+                    <div class="color-picker-section">
+                        <div class="color-picker-options">
+                            <div class="color-picker-option" id="more-colors-btn">
+                                <span class="color-picker-icon">🎨</span>
+                                <span>More colors</span>
+                            </div>
+                            <div class="color-picker-option" id="eyedropper-btn">
+                                <span class="color-picker-icon">💧</span>
+                                <span>Eyedropper</span>
+                            </div>
+                            <div class="color-picker-option automatic-swatch" id="automatic-color-btn" data-color="automatic" title="Automatic">
+                                <span class="color-picker-icon">◐</span>
+                                <span>Automatic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                    <h3 style="margin-bottom:4px"><strong>Keyboard Shortcuts</strong></h3>
+                <ul style="margin-block-start: 0;">
+                
+                    <li><strong>Ctrl + Mouse Wheel:</strong> Zoom in/out (focuses on cursor) — Mac: <strong>Cmd + Scroll</strong> also works!</li>
+                    <li><strong>Ctrl + Z:</strong> Undo last action</li>
+                    <li><strong>Ctrl + Y:</strong> Redo last action — Mac: <strong>Cmd + Shift + Z</strong></li>
+                    <li><strong>Middle Mouse Button (hold):</strong> Pan/drag canvas</li>
+                    <li><strong>Left Click + Drag (border):</strong> Resize text/image (outward = bigger, inward = smaller)</li>
+                    <li><strong>Shift + Drag (border):</strong> Resize while maintaining aspect ratio</li>
+                    <li><strong>Shift + Drag (rotation handle):</strong> Snap rotation to 45° & 90° angles</li>
+                    <li><strong>Left Click + Drag (center):</strong> Move element</li>
+                    <li><strong>Double Click (text):</strong> Edit text properties</li>
+                    <li><strong>▲ / ▼ Buttons:</strong> Move layer forward/backward in stacking order</li>
+                    <li><strong>+ / - Buttons (Font Size):</strong> Increment/decrement text font size</li>
+                    <li><strong>+ / - Buttons (Shadow):</strong> Adjust shadow angle, distance, and blur incrementally</li>
+                    <li><strong>Opacity Control:</strong> Use sliders to adjust text, border, fill, and shadow transparency</li>
+                </ul>
+                <p style="margin-top: 10px;">
+                    <a href="https://www.remove.bg/upload" target="_blank" style="color: #1B6EE0; text-decoration: none;">🌐 Remove Background</a>
+                </p>
+                <div class="editor-stack-controls">
+                  <h3>Merge Stack From Post Editor</h3>
+                  <div class="field">
+                    <label>Variable images (drag & drop)</label>
+                    <div id="editor-stack-drop" class="dropzone">Drag all variable images here. Use names that match your Excel values.</div>
+                    <input id="editor-stack-files-input" type="file" accept="image/*" multiple style="display:none">
+                    <div id="editor-stack-previews" class="previews"></div>
+                  </div>
+                  <div class="field">
+                    <label for="editor-stack-excel">Upload Excel</label>
+                    <input id="editor-stack-excel" type="file" accept=".xls,.xlsx">
+                    <div><a href="Trial/list.xlsx" download style="color:#1B6EE0">Write the excel file in this format</a></div>
+                  </div>
+                  <button id="editor-stack-merge-btn" type="button">Merge Stack</button>
+                  <a id="editor-stack-zip-btn" href="#" download="editor_stack_posts.zip" style="display:none; margin-left:10px;">Download all as ZIP</a>
+                </div>
+                <div id="editor-stack-results" class="editor-stack-results-grid"></div>
+
+                <footer class="page-footer">    made by Samuel Rosenthal | samuel.rosenthal@fs-students.de</footer>
+            
+            
+            </div>
+        </div>
+        
+       
+    </div>
+
+    <!-- Stack section -->
+    <!--
+    <div class="section">
+      <div class="card">
+        <div class="stack-module">
+            <h1>Stack Speaker Post Generator</h1>
+            <div class="field">
+              <label for="stack-width">Width</label>
+              <input id="stack-width" type="number" value="1080">
+            </div>
+            <div class="field">
+              <label for="stack-height">Height</label>
+              <input id="stack-height" type="number" value="1350">
+            </div>
+            <div class="field">
+              <label>Background</label>
+              <label style="font-weight:normal"><input type="radio" name="stack-bg-mode" id="stack-bg-color-radio" checked> color</label>
+              <input id="stack-bg-color" type="color" value="#1B2F9F">
+              <span class="or">or</span>
+              <label style="font-weight:normal"><input type="radio" name="stack-bg-mode" id="stack-bg-file-radio"> image</label>
+              <input id="stack-bg-upload" type="file" accept="image/*">
+            </div>
+            <div class="field">
+              <label>
+                <input id="stack-logo-toggle" type="checkbox" checked>
+                show logo
+              </label>
+              <input id="stack-logo-upload" type="file" accept="image/*">
+            </div>
+            <div class="field">
+              <label>Speaker images (drag & drop)</label>
+              <div id="stack-drop" class="dropzone">Drag all images of the speaker here! Make sure they have the same name as in your excel.</div>
+              <input id="stack-files-input" type="file" accept="image/*" multiple style="display:none">
+              <div id="stack-previews" class="previews"></div>
+            </div>
+            <div class="field">
+              <label for="stack-excel">Upload Excel</label>
+              <input id="stack-excel" type="file" accept=".xls,.xlsx">
+              <div><a href="Trial/list.xlsx" download style="color:#1B6EE0">Write the excel file in this format</a></div>
+            </div>
+            <button id="stack-merge-btn">Merge Stack</button>
+            <a id="stack-zip-btn" style="display:none;margin-top:10px;display:inline-block;padding:6px 12px;background:#1B2F9F;color:#fff;border-radius:4px;text-decoration:none;">Download all as ZIP</a>
+            <div id="stack-result" class="result"></div>
+        </div>
+      </div>
+      <div id="stack-results-container" class="results-grid"></div>
+    </div>
+    -->
+
+    <!-- Individual section -->
+    <!--
+    <div class="section">
+      <div class="card">
+        <div class="individual-module">
+            <h1>Individual Speaker Posts Generator</h1>
+            <div class="field">
+              <label for="width">Width</label>
+              <input id="width" type="number" value="1080">
+            </div>
+            <div class="field">
+              <label for="height">Height</label>
+              <input id="height" type="number" value="1350">
+            </div>
+            <div class="field">
+              <label>Background</label>
+              <label style="font-weight:normal"><input type="radio" name="ind-bg-mode" id="ind-bg-color-radio" checked> color</label>
+              <input id="bg-color" type="color" value="#1B2F9F">
+              <span class="or">or</span>
+              <label style="font-weight:normal"><input type="radio" name="ind-bg-mode" id="ind-bg-file-radio"> image</label>
+              <input id="bg-upload" type="file" accept="image/*">
+            </div>
+            <div class="field">
+              <label>
+                <input id="logo-toggle" type="checkbox" checked>
+                show logo
+              </label>
+              <input id="logo-upload" type="file" accept="image/*">
+            </div>
+            <div class="field">
+              <label for="speaker-upload">Speaker image</label>
+              <input id="speaker-upload" type="file" accept="image/*">
+            </div>
+            <div class="field">
+              <label for="speaker-name">Name 
+                <span style="font-size: 11px; color: #888; font-weight: normal;">
+                  (💡 Tip: Double-click to open rich text editor. Use <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">Word|Color|Size</code> 
+                  Ex: <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">Andrea|red|20px Orcel|blue|18px</code>)
+                </span>
+              </label>
+              <input id="speaker-name" type="text" value="Andrea Orcel" 
+                     placeholder="Andrea|red Orcel|blue">
+            </div>
+            <div class="field">
+              <label for="speaker-position">Position</label>
+              <input id="speaker-position" type="text"
+                     value="CEO of UniCredit and so much more that can not be written down here">
+            </div>
+            <button id="merge-btn">Merge</button>
+            <div id="result"></div>
+        </div>
+      </div>
+      <div id="individual-results-container" class="results-grid"></div>
+    </div>
+    -->
+
+    <!-- hidden canvas used for rendering posts -->
+    <canvas id="canvas" style="display:none"></canvas>
+    
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.0/jszip.min.js"></script>
+    <!-- Typography Alignment System -->
+    <script src="name_layout.js"></script>
+    <!-- Rich Text Renderer (per-character/word styling) -->
+    <script src="rich_text_renderer.js"></script>
+    <!-- Text Editor Modal (double-click editing with formatting) -->
+    <script src="text_editor_modal.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

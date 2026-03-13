@@ -1,0 +1,263 @@
+/**
+ * Custom Fonts from Fontshare
+ * Loaded from local fonts folder
+ */
+
+/* Alpino */
+@font-face {
+  font-family: 'Alpino';
+  src: url('fonts/Alpino_Complete/Fonts/WEB/fonts/Alpino-Regular.woff2') format('woff2'),
+       url('fonts/Alpino_Complete/Fonts/WEB/fonts/Alpino-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Author */
+@font-face {
+  font-family: 'Author';
+  src: url('fonts/Author_Complete/Fonts/WEB/fonts/Author-Regular.woff2') format('woff2'),
+       url('fonts/Author_Complete/Fonts/WEB/fonts/Author-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bespoke Serif */
+@font-face {
+  font-family: 'Bespoke Serif';
+  src: url('fonts/BespokeSerif_Complete/Fonts/WEB/fonts/BespokeSerif-Regular.woff2') format('woff2'),
+       url('fonts/BespokeSerif_Complete/Fonts/WEB/fonts/BespokeSerif-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Boska */
+@font-face {
+  font-family: 'Boska';
+  src: url('fonts/Boska_Complete/Fonts/WEB/fonts/Boska-Regular.woff2') format('woff2'),
+       url('fonts/Boska_Complete/Fonts/WEB/fonts/Boska-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cabinet Grotesk */
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('fonts/CabinetGrotesk_Complete/Fonts/WEB/fonts/CabinetGrotesk-Regular.woff2') format('woff2'),
+       url('fonts/CabinetGrotesk_Complete/Fonts/WEB/fonts/CabinetGrotesk-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Chillax */
+@font-face {
+  font-family: 'Chillax';
+  src: url('fonts/Chillax_Complete/Fonts/WEB/fonts/Chillax-Regular.woff2') format('woff2'),
+       url('fonts/Chillax_Complete/Fonts/WEB/fonts/Chillax-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Clash Display */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Regular.woff2') format('woff2'),
+       url('fonts/ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Clash Grotesk */
+@font-face {
+  font-family: 'Clash Grotesk';
+  src: url('fonts/ClashGrotesk_Complete/Fonts/WEB/fonts/ClashGrotesk-Regular.woff2') format('woff2'),
+       url('fonts/ClashGrotesk_Complete/Fonts/WEB/fonts/ClashGrotesk-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Excon */
+@font-face {
+  font-family: 'Excon';
+  src: url('fonts/Excon_Complete/Fonts/WEB/fonts/Excon-Regular.woff2') format('woff2'),
+       url('fonts/Excon_Complete/Fonts/WEB/fonts/Excon-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Gambarino */
+@font-face {
+  font-family: 'Gambarino';
+  src: url('fonts/Gambarino_Complete/Fonts/WEB/fonts/Gambarino-Regular.woff2') format('woff2'),
+       url('fonts/Gambarino_Complete/Fonts/WEB/fonts/Gambarino-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Gambetta */
+@font-face {
+  font-family: 'Gambetta';
+  src: url('fonts/Gambetta_Complete/Fonts/WEB/fonts/Gambetta-Regular.woff2') format('woff2'),
+       url('fonts/Gambetta_Complete/Fonts/WEB/fonts/Gambetta-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* General Sans */
+@font-face {
+  font-family: 'General Sans';
+  src: url('fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.woff2') format('woff2'),
+       url('fonts/GeneralSans_Complete/Fonts/WEB/fonts/GeneralSans-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Neco */
+@font-face {
+  font-family: 'Neco';
+  src: url('fonts/Neco_Complete/Fonts/WEB/fonts/Neco-Regular.woff2') format('woff2'),
+       url('fonts/Neco_Complete/Fonts/WEB/fonts/Neco-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Panchang */
+@font-face {
+  font-family: 'Panchang';
+  src: url('fonts/Panchang_Complete/Fonts/WEB/fonts/Panchang-Regular.woff2') format('woff2'),
+       url('fonts/Panchang_Complete/Fonts/WEB/fonts/Panchang-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Pencerio */
+@font-face {
+  font-family: 'Pencerio';
+  src: url('fonts/Pencerio_Complete/Fonts/WEB/fonts/Pencerio-Hairline.woff2') format('woff2'),
+       url('fonts/Pencerio_Complete/Fonts/WEB/fonts/Pencerio-Hairline.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Quilon */
+@font-face {
+  font-family: 'Quilon';
+  src: url('fonts/Quilon_Complete/Fonts/WEB/fonts/Quilon-Regular.woff2') format('woff2'),
+       url('fonts/Quilon_Complete/Fonts/WEB/fonts/Quilon-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Ranade */
+@font-face {
+  font-family: 'Ranade';
+  src: url('fonts/Ranade_Complete/Fonts/WEB/fonts/Ranade-Regular.woff2') format('woff2'),
+       url('fonts/Ranade_Complete/Fonts/WEB/fonts/Ranade-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Satoshi */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('fonts/Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Regular.woff2') format('woff2'),
+       url('fonts/Satoshi_Complete/Fonts/WEB/fonts/Satoshi-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Sentient */
+@font-face {
+  font-family: 'Sentient';
+  src: url('fonts/Sentient_Complete/Fonts/WEB/fonts/Sentient-Regular.woff2') format('woff2'),
+       url('fonts/Sentient_Complete/Fonts/WEB/fonts/Sentient-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Stardom */
+@font-face {
+  font-family: 'Stardom';
+  src: url('fonts/Stardom_Complete/Fonts/WEB/fonts/Stardom-Regular.woff2') format('woff2'),
+       url('fonts/Stardom_Complete/Fonts/WEB/fonts/Stardom-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Supreme */
+@font-face {
+  font-family: 'Supreme';
+  src: url('fonts/Supreme_Complete/Fonts/WEB/fonts/Supreme-Regular.woff2') format('woff2'),
+       url('fonts/Supreme_Complete/Fonts/WEB/fonts/Supreme-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Switzer */
+@font-face {
+  font-family: 'Switzer';
+  src: url('fonts/Switzer_Complete/Fonts/WEB/fonts/Switzer-Regular.woff2') format('woff2'),
+       url('fonts/Switzer_Complete/Fonts/WEB/fonts/Switzer-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tanker */
+@font-face {
+  font-family: 'Tanker';
+  src: url('fonts/Tanker_Complete/Fonts/WEB/fonts/Tanker-Regular.woff2') format('woff2'),
+       url('fonts/Tanker_Complete/Fonts/WEB/fonts/Tanker-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Telma */
+@font-face {
+  font-family: 'Telma';
+  src: url('fonts/Telma_Complete/Fonts/WEB/fonts/Telma-Regular.woff2') format('woff2'),
+       url('fonts/Telma_Complete/Fonts/WEB/fonts/Telma-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Zodiak */
+@font-face {
+  font-family: 'Zodiak';
+  src: url('fonts/Zodiak_Complete/Fonts/WEB/fonts/Zodiak-Regular.woff2') format('woff2'),
+       url('fonts/Zodiak_Complete/Fonts/WEB/fonts/Zodiak-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Heading Now */
+@font-face {
+  font-family: 'Heading Now';
+  src: url('fonts/heading_now/HeadingNowTrial-04Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
